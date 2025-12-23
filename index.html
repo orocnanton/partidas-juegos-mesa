@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partidas de juegos de mesa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Seguimiento de partidas</p>
+          <h1>Partidas de juegos de mesa</h1>
+          <p>
+            Registra tus partidas, guarda jugadores y deja constancia del ganador.
+            Todo se guarda automáticamente en tu navegador.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div>
+            <p class="label">Partidas registradas</p>
+            <p class="value" id="totalMatches">0</p>
+          </div>
+          <div>
+            <p class="label">Juego más jugado</p>
+            <p class="value" id="topGame">—</p>
+          </div>
+          <div>
+            <p class="label">Última partida</p>
+            <p class="value" id="lastMatch">—</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel" aria-label="Añadir partida">
+          <h2>Añadir partida</h2>
+          <form id="matchForm" class="form">
+            <label>
+              Juego
+              <input name="game" type="text" placeholder="Catan" required />
+            </label>
+            <label>
+              Jugadores (separados por coma)
+              <input name="players" type="text" placeholder="Ana, Luis, Mei" required />
+            </label>
+            <label>
+              Ganador/a
+              <input name="winner" type="text" placeholder="Ana" required />
+            </label>
+            <label>
+              Duración (minutos)
+              <input name="duration" type="number" min="1" placeholder="90" />
+            </label>
+            <label>
+              Fecha
+              <input name="date" type="date" />
+            </label>
+            <label class="full">
+              Notas
+              <textarea name="notes" rows="3" placeholder="Estrategias, anécdotas..."></textarea>
+            </label>
+            <button type="submit">Guardar partida</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Historial de partidas">
+          <div class="panel-header">
+            <div>
+              <h2>Historial</h2>
+              <p class="muted">Filtra por juego o busca por jugador.</p>
+            </div>
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="Buscar jugador o ganador" />
+              <select id="gameFilter">
+                <option value="">Todos los juegos</option>
+              </select>
+            </div>
+          </div>
+          <div id="matchList" class="match-list" role="list"></div>
+          <p id="emptyState" class="empty">Todavía no hay partidas registradas.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
